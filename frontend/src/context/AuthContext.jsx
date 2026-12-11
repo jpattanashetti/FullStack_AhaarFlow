@@ -51,6 +51,20 @@ export function AuthProvider({ children }) {
     }
   }
 
+  async function loginWithGoogle(idToken) {
+    setLoading(true);
+    try {
+      const response = await authAPI.googleLogin(idToken);
+      const { user: currentUser, token } = response.data;
+      localStorage.setItem("ahaarflow_token", token);
+      localStorage.setItem("ahaarflow_user", JSON.stringify(currentUser));
+      setUser(currentUser);
+      return currentUser;
+    } finally {
+      setLoading(false);
+    }
+  }
+
   async function register(formData) {
     setLoading(true);
 
@@ -101,6 +115,7 @@ export function AuthProvider({ children }) {
         user,
         loading,
         login,
+        loginWithGoogle,
         register,
         updateProfile,
         logout

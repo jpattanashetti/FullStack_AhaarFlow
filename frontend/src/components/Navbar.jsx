@@ -1,6 +1,7 @@
 
 import { Link, NavLink } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { ArrowUpRightIcon, BrandWheatLogo } from "./FarmIcons";
 
 function Navbar() {
   const { user, logout } = useAuth();
@@ -16,7 +17,10 @@ function Navbar() {
   return (
     <nav className="navbar">
       <Link className="logo" to="/" aria-label="AhaarFlow home">
-        <span aria-hidden="true">&#127869;</span> AhaarFlow
+        <span className="logo-crest" aria-hidden="true">
+          <BrandWheatLogo size={22} />
+        </span>
+        AhaarFlow
       </Link>
 
       <div className="nav-links">
@@ -29,7 +33,7 @@ function Navbar() {
           <button type="button" className="nav-logout" onClick={handleLogout}>Sign out</button>
         </> : <>
           <NavLink to="/login">Sign in</NavLink>
-          <NavLink to="/register" className="nav-register">Join AhaarFlow <span aria-hidden="true">↗</span></NavLink>
+          <NavLink to="/register" className="nav-register">Join AhaarFlow <ArrowUpRightIcon size={14} /></NavLink>
         </>}
       </div>
     </nav>

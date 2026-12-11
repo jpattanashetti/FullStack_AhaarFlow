@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { notificationAPI } from "../services/api";
+import { BellChimeIcon } from "./FarmIcons";
 
 function NotificationCenter() {
   const [notifications, setNotifications] = useState([]);
@@ -29,7 +30,13 @@ function NotificationCenter() {
 
   const unread = notifications.filter(item => !item.isRead).length;
   return <section className="notification-center" aria-label="Notifications">
-    <header><div><span className="notification-kicker">YOUR ACTIVITY</span><h2>Notifications</h2></div><span className="notification-unread">{unread} new</span></header>
+    <header>
+      <div className="notification-header-title">
+        <span className="farm-icon-badge notification-bell-badge" aria-hidden="true"><BellChimeIcon size={20} /></span>
+        <div><span className="notification-kicker">YOUR ACTIVITY</span><h2>Notifications</h2></div>
+      </div>
+      <span className="notification-unread">{unread} new</span>
+    </header>
     {notifications.length ? <ul>{notifications.slice(0, 5).map(item => <li key={item._id} className={item.isRead ? "" : "is-unread"}>
       <span className="notification-dot" aria-hidden="true" />
       <div><p>{item.message}</p><time>{new Date(item.createdAt).toLocaleString()}</time></div>

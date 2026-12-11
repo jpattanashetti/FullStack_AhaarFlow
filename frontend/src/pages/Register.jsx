@@ -2,6 +2,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import {
+  CheckLeafIcon,
+  HarvestBasketIcon,
+  NgoCommunityIcon,
+  SproutLeafIcon
+} from "../components/FarmIcons";
 
 function Register() {
   const { register, loading } = useAuth();
@@ -71,7 +77,9 @@ function Register() {
     <div className="register-page">
       <div className="register-card">
         <div className="register-heading">
-          <div className="register-logo" aria-hidden="true">&#127793;</div>
+          <div className="farm-icon-badge farm-icon-sage register-logo" aria-hidden="true">
+            <SproutLeafIcon size={32} />
+          </div>
           <h1>Join AhaarFlow</h1>
           <p>Share food, spread hope, and make a difference.</p>
         </div>
@@ -198,11 +206,13 @@ function Register() {
                 onClick={() => setFormData({ ...formData, role: "donor" })}
                 aria-pressed={formData.role === "donor"}
               >
-                <span className="account-type-icon">🍱</span>
+                <span className="farm-icon-badge account-type-icon" aria-hidden="true">
+                  <HarvestBasketIcon size={26} />
+                </span>
                 <strong>Food Donor</strong>
                 <small>Donate surplus food</small>
                 <span className="account-check">
-                  {formData.role === "donor" ? "✓ Selected" : "Choose"}
+                  {formData.role === "donor" ? <><CheckLeafIcon size={14} /> Selected</> : "Choose"}
                 </span>
               </button>
 
@@ -212,11 +222,13 @@ function Register() {
                 onClick={() => setFormData({ ...formData, role: "ngo" })}
                 aria-pressed={formData.role === "ngo"}
               >
-                <span className="account-type-icon">NGO</span>
+                <span className="farm-icon-badge farm-icon-sage account-type-icon" aria-hidden="true">
+                  <NgoCommunityIcon size={26} />
+                </span>
                 <strong>NGO</strong>
                 <small>Request food donations</small>
                 <span className="account-check">
-                  {formData.role === "ngo" ? "✓ Selected" : "Choose"}
+                  {formData.role === "ngo" ? <><CheckLeafIcon size={14} /> Selected</> : "Choose"}
                 </span>
               </button>
             </div>

@@ -103,7 +103,7 @@ function MapPicker({ onLocationSelect }) {
 
   return (
     <div>
-      <p>{message}</p>
+      <p className="map-picker-status">{message}</p>
 
       <MapContainer
         center={[20.5937, 78.9629]}
@@ -127,9 +127,8 @@ function MapPicker({ onLocationSelect }) {
       </MapContainer>
 
       {position && (
-        <p>
-          Latitude: {position.lat.toFixed(6)} |
-          Longitude: {position.lng.toFixed(6)}
+        <p className="map-picker-coords">
+          Latitude: {position.lat.toFixed(6)} | Longitude: {position.lng.toFixed(6)}
         </p>
       )}
     </div>

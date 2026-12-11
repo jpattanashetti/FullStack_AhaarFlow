@@ -3,6 +3,15 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { foodAPI } from "../services/api";
 import MapPicker from "../components/MapPicker";
+import {
+  AlertWheatIcon,
+  CheckLeafIcon,
+  CompassMapIcon,
+  FieldPinIcon,
+  FreshProduceIcon,
+  HarvestBasketIcon,
+  SundialClockIcon
+} from "../components/FarmIcons";
 
 function AddFood() {
   const navigate = useNavigate();
@@ -146,8 +155,8 @@ function AddFood() {
       <div className="add-food-card">
 
         <div className="add-food-card-header">
-          <div className="add-food-header-icon">
-            🍱
+          <div className="farm-icon-badge add-food-header-icon" aria-hidden="true">
+            <HarvestBasketIcon size={28} />
           </div>
 
           <div>
@@ -167,7 +176,9 @@ function AddFood() {
           <div className="food-form-section">
 
             <div className="food-section-heading">
-              <span>🥗</span>
+              <span className="farm-icon-badge farm-icon-sage food-section-icon" aria-hidden="true">
+                <FreshProduceIcon size={22} />
+              </span>
 
               <div>
                 <h3>Food Details</h3>
@@ -267,7 +278,9 @@ function AddFood() {
           <div className="food-form-section">
 
             <div className="food-section-heading">
-              <span>⏰</span>
+              <span className="farm-icon-badge food-section-icon" aria-hidden="true">
+                <SundialClockIcon size={22} />
+              </span>
 
               <div>
                 <h3>Food Expiry Details</h3>
@@ -305,7 +318,9 @@ function AddFood() {
           <div className="food-form-section">
 
             <div className="food-section-heading">
-              <span>📍</span>
+              <span className="farm-icon-badge farm-icon-clay food-section-icon" aria-hidden="true">
+                <FieldPinIcon size={22} />
+              </span>
 
               <div>
                 <h3>Pickup Location</h3>
@@ -316,7 +331,8 @@ function AddFood() {
             </div>
 
             <div className="map-instruction">
-              🗺️ Click on the map to select your food pickup point.
+              <CompassMapIcon size={18} />
+              Click on the map to select your food pickup point.
             </div>
 
             <div className="food-map-container">
@@ -373,7 +389,7 @@ function AddFood() {
             {form.pickupCoordinates && (
               <div className="coordinates-box">
 
-                <span>📌</span>
+                <FieldPinIcon size={22} />
 
                 <div>
                   <strong>Pickup point selected</strong>
@@ -399,7 +415,7 @@ function AddFood() {
             <div
               className={`food-form-message ${messageType}`}
             >
-              {messageType === "success" ? "✓ " : "! "}
+              {messageType === "success" ? <CheckLeafIcon size={16} /> : <AlertWheatIcon size={16} />}
               {message}
             </div>
           )}

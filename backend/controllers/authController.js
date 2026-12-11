@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import generateToken from "../utils/generateToken.js";
 import crypto from "crypto";
 import nodemailer from "nodemailer";
+import { verifyFirebaseIdToken } from "../utils/firebaseAdmin.js";
 
 // Password validation
 function isValidPassword(password) {
@@ -162,6 +163,41 @@ export const loginUser = async (req, res) => {
 
     res.status(500).json({
       message: "Login failed due to a server error."
+    });
+  }
+};
+
+// ================= GOOGLE SIGN-IN =================
+
+export const googleLoginUser = async (req, res) => {
+  try {
+    const { idToken } = req.body;
+    if (!idToken) {
+      return res.status(400).json({ message: "Google sign-in token is required." });
+    }
+
+    const identity = await verifyFirebaseIdToken(idToken);
+    if (!identity.email || !identity.email_verified) {
+      return res.status(401).json({ message: "Use a verified Google email to sign in." });
+    }
+
+    const user = await User.findOne({ email: identity.email.trim().toLowerCase() });
+    if (!user) {
+      return res.status(404).json({ message: "No AhaarFlow account uses this Google email. Register first, then sign in with Google." });
+    }
+
+    return res.json({
+      message: "Google sign-in successful",
+      token: generateToken(user._id),
+      user: profilePayload(user)
+    });
+  } catch (error) {
+    console.error("Google sign-in error:", error.message);
+    const configurationError = error.message?.includes("FIREBASE_SERVICE_ACCOUNT_JSON") || error instanceof SyntaxError;
+    return res.status(configurationError ? 503 : 401).json({
+      message: configurationError
+        ? "Google sign-in is not configured on the server. Add the Firebase Admin service account to the environment."
+        : "Google sign-in could not be verified. Please try again."
     });
   }
 };

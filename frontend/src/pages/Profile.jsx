@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { authAPI } from "../services/api";
 import { useAuth } from "../context/AuthContext";
+import { EditQuillIcon } from "../components/FarmIcons";
 
 function Profile() {
   const { user, updateProfile } = useAuth();
@@ -74,7 +75,7 @@ function Profile() {
   const initials = (profile.name || user?.name || "A").trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
 
   return <main className="profile-page">
-    <header className="profile-hero"><span className="profile-avatar">{initials}</span><div><span className="ngo-section-kicker">YOUR AHAARFLOW ACCOUNT</span><h1>{profile.name || user?.name || "Your profile"}</h1><p>{isNgo ? "NGO account" : "Food donor account"} · Keep your contact details up to date.</p></div>{!editing && <button className="profile-edit-button" type="button" onClick={startEditing}>Edit profile <span aria-hidden="true">✎</span></button>}</header>
+    <header className="profile-hero"><span className="profile-avatar">{initials}</span><div><span className="ngo-section-kicker">YOUR AHAARFLOW ACCOUNT</span><h1>{profile.name || user?.name || "Your profile"}</h1><p>{isNgo ? "NGO account" : "Food donor account"} · Keep your contact details up to date.</p></div>{!editing && <button className="profile-edit-button" type="button" onClick={startEditing}>Edit profile <EditQuillIcon size={15} /></button>}</header>
 
     {message && <p className="profile-message profile-success" role="status">{message}</p>}
     {error && <p className="profile-message profile-error" role="alert">{error}</p>}

@@ -4,6 +4,16 @@ import { Link, Navigate } from "react-router-dom";
 import { foodAPI, requestAPI } from "../services/api";
 import NotificationCenter from "../components/NotificationCenter";
 import { useAuth } from "../context/AuthContext";
+import {
+  BarnCrateIcon,
+  CategoryFoodIcon,
+  HarvestBasketIcon,
+  PlusIcon,
+  SeedlingHeartIcon,
+  SproutLeafIcon,
+  SunCheckIcon,
+  SundialClockIcon
+} from "../components/FarmIcons";
 
 function DonorDashboard() {
   const { user } = useAuth();
@@ -72,7 +82,9 @@ function DonorDashboard() {
           <p>Welcome! Your kindness can make a difference in someone's life.</p>
         </div>
 
-        <div className="dashboard-welcome-icon">🍱</div>
+        <div className="farm-icon-badge dashboard-welcome-icon" aria-hidden="true">
+          <HarvestBasketIcon size={46} />
+        </div>
       </section>
 
       <NotificationCenter />
@@ -83,7 +95,9 @@ function DonorDashboard() {
           const food = request.foodDonation || {};
           const ngo = request.ngo || {};
           return <article className="incoming-request-card" key={request._id}>
-            <div className="incoming-food-icon" aria-hidden="true">🍲</div>
+            <div className="farm-icon-badge farm-icon-sage incoming-food-icon" aria-hidden="true">
+              <CategoryFoodIcon category={food.category} size={24} />
+            </div>
             <div className="incoming-request-copy"><span>{food.category || "Food donation"} · {request.requestedQuantity} {food.unit || "units"}</span><h3>{food.foodName || "Food donation"}</h3><p><strong>{ngo.organizationName || ngo.name || "NGO"}</strong>{[ngo.phone, ngo.email, ngo.address].filter(Boolean).map(detail => <small key={detail}>{detail}</small>)}</p></div>
             <div className="request-actions"><button className="request-approve" type="button" disabled={updatingRequest === request._id} onClick={() => respondToRequest(request._id, "approved")}>{updatingRequest === request._id ? "Saving…" : "Approve pickup"}</button><button className="request-decline" type="button" disabled={updatingRequest === request._id} onClick={() => respondToRequest(request._id, "rejected")}>Decline</button></div>
           </article>;
@@ -93,7 +107,7 @@ function DonorDashboard() {
       <section className="dashboard-stats">
 
         <div className="dashboard-stat-card total-stat">
-          <div className="stat-icon">📦</div>
+          <div className="farm-icon-badge stat-icon" aria-hidden="true"><BarnCrateIcon size={28} /></div>
           <div>
             <p>Total Donations</p>
             <h2>{foods.length}</h2>
@@ -102,7 +116,7 @@ function DonorDashboard() {
         </div>
 
         <div className="dashboard-stat-card available-stat">
-          <div className="stat-icon">🍲</div>
+          <div className="farm-icon-badge farm-icon-sage stat-icon" aria-hidden="true"><SproutLeafIcon size={28} /></div>
           <div>
             <p>Available Food</p>
             <h2>{available}</h2>
@@ -111,7 +125,7 @@ function DonorDashboard() {
         </div>
 
         <div className="dashboard-stat-card completed-stat">
-          <div className="stat-icon">✓</div>
+          <div className="farm-icon-badge farm-icon-clay stat-icon" aria-hidden="true"><SunCheckIcon size={28} /></div>
           <div>
             <p>Completed</p>
             <h2>{completed}</h2>
@@ -128,7 +142,7 @@ function DonorDashboard() {
         </div>
 
         <Link to="/donor/add-food" className="add-donation-btn">
-          + Add Food Donation
+          <PlusIcon size={16} /> Add Food Donation
         </Link>
       </section>
 
@@ -147,12 +161,12 @@ function DonorDashboard() {
 
         {loading ? (
           <div className="empty-donations">
-            <span>⏳</span>
+            <span className="farm-icon-badge empty-donations-icon" aria-hidden="true"><SundialClockIcon size={28} /></span>
             <h3>Loading donations...</h3>
           </div>
         ) : foods.length === 0 ? (
           <div className="empty-donations">
-            <span>🍱</span>
+            <span className="farm-icon-badge empty-donations-icon" aria-hidden="true"><HarvestBasketIcon size={30} /></span>
             <h3>No donations added yet</h3>
             <p>Your food donations will appear here once you add them.</p>
             <Link to="/donor/add-food" className="empty-add-btn">
@@ -163,7 +177,9 @@ function DonorDashboard() {
           <div className="donation-list">
             {foods.map(food => (
               <div className="donation-card" key={food._id}>
-                <div className="donation-food-icon">🥗</div>
+                <div className="farm-icon-badge farm-icon-sage donation-food-icon" aria-hidden="true">
+                  <CategoryFoodIcon category={food.category} size={24} />
+                </div>
 
                 <div className="donation-details">
                   <h3>{food.foodName || food.name || "Food Donation"}</h3>
@@ -183,7 +199,8 @@ function DonorDashboard() {
       </section>
 
       <section className="dashboard-motivation">
-        <p>Thank you for helping good food reach local communities.</p>
+        <SeedlingHeartIcon size={20} />
+        <p>Thank you for helping fresh food reach local communities.</p>
       </section>
 
     </div>

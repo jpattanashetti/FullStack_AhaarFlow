@@ -1,15 +1,21 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { GoogleMarkIcon, HarvestBasketIcon } from "../components/FarmIcons";
 
 function Login() {
-  const { login, loading } = useAuth();
+  const { login, loginWithGoogle, loading } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  function continueToDashboard(user) {
+    navigate(String(user.role || "").toLowerCase().includes("ngo") ? "/ngo" : "/donor", { replace: true });
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -18,11 +24,7 @@ function Login() {
     try {
       const user = await login(email, password);
 
-      if (String(user.role).toLowerCase().includes("ngo")) {
-        navigate("/ngo");
-      } else {
-        navigate("/donor");
-      }
+      continueToDashboard(user);
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -31,10 +33,27 @@ function Login() {
     }
   }
 
+  async function handleGoogleLogin() {
+    setError("");
+    setGoogleLoading(true);
+    try {
+      const { signInWithGoogle } = await import("../services/firebase");
+      const idToken = await signInWithGoogle();
+      const user = await loginWithGoogle(idToken);
+      continueToDashboard(user);
+    } catch (err) {
+      setError(err.response?.data?.message || err.message || "Google sign-in failed. Please try again.");
+    } finally {
+      setGoogleLoading(false);
+    }
+  }
+
   return (
     <div className="auth-page">
       <section className="auth-container">
-      <div className="auth-mark" aria-hidden="true">🍲</div>
+      <div className="farm-icon-badge auth-mark" aria-hidden="true">
+        <HarvestBasketIcon size={30} />
+      </div>
       <p className="auth-eyebrow">AHAARFLOW COMMUNITY</p>
       <h1>Welcome Back</h1>
 
@@ -81,6 +100,17 @@ function Login() {
           {loading ? "Logging in..." : "Login"}
         </button>
       </form>
+
+      <div className="auth-divider"><span>or</span></div>
+      <button
+        type="button"
+        className="google-signin-button"
+        onClick={handleGoogleLogin}
+        disabled={loading || googleLoading}
+      >
+        <GoogleMarkIcon size={18} />
+        {googleLoading ? "Connecting to Google…" : "Continue with Google"}
+      </button>
 
       <p className="auth-register-link">
         Don't have an account?{" "}
