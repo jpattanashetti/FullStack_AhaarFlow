@@ -1,0 +1,61 @@
+
+import axios from "axios";
+
+const api = axios.create({
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    "http://localhost:5000/api"
+});
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("ahaarflow_token");
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return config;
+});
+
+export const authAPI = {
+  login: (data) => api.post("/auth/login", data),
+
+  register: (data) => api.post("/auth/register", data),
+
+  me: () => api.get("/auth/me"),
+
+  updateMe: (data) => api.patch("/auth/me", data)
+};
+
+export const foodAPI = {
+  getAll: () => api.get("/food"),
+
+  getAllForNGO: () => api.get("/food/ngo"),
+
+  create: (data) => api.post("/food", data),
+
+  mine: () => api.get("/food/my"),
+
+  update: (id, data) =>
+    api.put(`/food/${id}`, data),
+
+  remove: (id) =>
+    api.delete(`/food/${id}`)
+};
+
+export const requestAPI = {
+  create: (foodId, data) => api.post(`/requests/${foodId}`, data),
+
+  mine: () => api.get("/requests/my"),
+
+  updateStatus: (id, status) => api.patch(`/requests/${id}/status`, { status }),
+
+  updateCollection: (id, status) => api.patch(`/requests/${id}/collection`, { status })
+};
+
+export const notificationAPI = {
+  mine: () => api.get("/notifications/my"),
+  markRead: (id) => api.patch(`/notifications/${id}/read`)
+};
+
+export default api;

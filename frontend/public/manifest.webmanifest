@@ -1,0 +1,13 @@
+{
+  "name": "AhaarFlow",
+  "short_name": "AhaarFlow",
+  "description": "Share food, spread hope, and connect surplus food with local communities.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7faf6",
+  "theme_color": "#176b4d",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
