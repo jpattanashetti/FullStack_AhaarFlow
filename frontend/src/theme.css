@@ -431,39 +431,6 @@
   text-decoration: underline;
 }
 
-.forgot-password-row {
-  align-self: flex-end;
-  margin-top: -7px;
-  margin-bottom: 14px;
-  font-size: 12px;
-}
-.forgot-password-row a,
-.forgot-text-button {
-  border: 0;
-  background: transparent;
-  color: var(--terracotta-600);
-  font-weight: 750;
-}
-.forgot-password-row a:hover,
-.forgot-text-button:hover:not(:disabled) { color: var(--forest-800); text-decoration: underline; }
-.forgot-card { max-width: 490px; animation: rise-in .4s both; }
-.forgot-card form { display: flex; flex-direction: column; }
-.forgot-card form > input { width: 100%; }
-.forgot-card form > button[type="submit"] { margin-top: 4px; }
-.forgot-description { overflow-wrap: anywhere; }
-.forgot-description strong { color: var(--soil-900); }
-.forgot-status { padding: 11px 13px; border: 1px solid var(--sage-200); border-radius: var(--radius-sm); background: #f4f8ef; color: var(--forest-800) !important; font-size: 12px !important; line-height: 1.5; }
-.auth-container input.otp-input { height: 56px; text-align: center; font-size: 23px; font-weight: 800; letter-spacing: .42em; font-variant-numeric: tabular-nums; }
-.forgot-actions { display: flex; justify-content: center; gap: 22px; margin-top: 15px; }
-.forgot-text-button { padding: 5px; font-size: 12px; cursor: pointer; }
-.forgot-text-button:disabled { opacity: .55; cursor: wait; }
-.forgot-complete { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.forgot-complete-icon { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 0 15px; border-radius: 50%; background: #e8f3e5; color: var(--forest-800); font-size: 29px; font-weight: 800; animation: rise-in .35s both; }
-.forgot-complete h1 { margin-bottom: 8px; }
-.forgot-complete p { color: var(--soil-500); font-size: 14px; line-height: 1.6; }
-.forgot-primary-link { display: inline-flex; justify-content: center; width: 100%; margin-top: 20px; padding: 14px; border-radius: var(--radius-sm); background: var(--forest-800); color: white; font-size: 14px; font-weight: 750; transition: transform .18s, background .18s; }
-.forgot-primary-link:hover { transform: translateY(-1px); background: var(--forest-900); }
-
 /* Registration Card */
 .register-card {
   width: min(100%, 700px);
