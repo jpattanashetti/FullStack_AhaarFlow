@@ -53,13 +53,23 @@ const userSchema = new mongoose.Schema(
       default: false
     },
 
-    // Password reset fields
-    resetPasswordToken: {
+    // Email OTP password reset fields (store only a hash of the code).
+    resetPasswordOtpHash: {
       type: String,
       default: null
     },
 
-    resetPasswordExpires: {
+    resetPasswordOtpExpires: {
+      type: Date,
+      default: null
+    },
+
+    resetPasswordOtpAttempts: {
+      type: Number,
+      default: 0
+    },
+
+    resetPasswordOtpLastSent: {
       type: Date,
       default: null
     }

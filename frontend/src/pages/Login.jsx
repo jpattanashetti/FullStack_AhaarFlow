@@ -90,6 +90,10 @@ function Login() {
           </button>
         </div>
 
+        <div className="forgot-password-row">
+          <Link to="/forgot-password">Forgot password?</Link>
+        </div>
+
         {error && (
           <p className="error-message">
             {error}
