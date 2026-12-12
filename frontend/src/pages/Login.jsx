@@ -42,7 +42,14 @@ function Login() {
       const user = await loginWithGoogle(idToken);
       continueToDashboard(user);
     } catch (err) {
-      setError(err.response?.data?.message || err.message || "Google sign-in failed. Please try again.");
+      const code = err.code || err.response?.data?.code;
+      if (code === "auth/unauthorized-domain") {
+        setError(
+          `Google sign-in is not enabled for ${window.location.hostname}. Add this domain in Firebase Console → Authentication → Settings → Authorized domains, then try again.`
+        );
+      } else {
+        setError(err.response?.data?.message || err.message || "Google sign-in failed. Please try again.");
+      }
     } finally {
       setGoogleLoading(false);
     }
