@@ -1,10 +1,10 @@
 
 import axios from "axios";
 
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, "");
+
 const api = axios.create({
-  baseURL: import.meta.env.DEV
-    ? import.meta.env.VITE_API_URL || "http://localhost:5000/api"
-    : "/api"
+  baseURL: configuredApiUrl || (import.meta.env.DEV ? "http://localhost:5000/api" : "/api")
 });
 
 api.interceptors.request.use((config) => {

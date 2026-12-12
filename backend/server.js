@@ -1,6 +1,7 @@
 import "dotenv/config";
 import cors from "cors";
 import express from "express";
+import mongoose from "mongoose";
 
 import connectDB from "./config/db.js";
 
@@ -25,8 +26,32 @@ app.get("/", (req, res) => {
 
 app.get("/api/health", (req, res) => {
   res.json({
-    status: "ok"
+    status: "ok",
+    database: ({
+      0: "disconnected",
+      1: "connected",
+      2: "connecting",
+      3: "disconnecting"
+    })[mongoose.connection.readyState] || "unknown"
   });
+});
+
+app.use("/api", async (req, res, next) => {
+  if (!process.env.JWT_SECRET) {
+    return res.status(503).json({
+      message: "The API is missing JWT_SECRET. Add it to the backend deployment environment."
+    });
+  }
+
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error(`API database unavailable (${error.name}): ${error.message}`);
+    return res.status(503).json({
+      message: "The database is unavailable. Check MONGO_URI, the Atlas IP access list, and database credentials."
+    });
+  }
 });
 
 // API Routes
@@ -36,9 +61,8 @@ app.use("/api/requests", requestRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/admin", adminRoutes);
 
-// Connect Database and Start Server
-await connectDB();
-
+// Start the API even when Atlas is temporarily unavailable. Database-backed
+// routes are guarded above and return a useful 503 response until it recovers.
 app.listen(port, () => {
   console.log(`AhaarFlow API listening on port ${port}`);
 });
